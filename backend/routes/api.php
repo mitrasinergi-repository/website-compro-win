@@ -1,0 +1,69 @@
+<?php
+
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\JobController;
+use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\UserGroupController;
+use App\Http\Controllers\Api\PublicController;
+use App\Http\Middleware\AdminAuth;
+use App\Http\Middleware\CheckPermission;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\MessageController;
+
+Route::prefix('public')->group(function () {
+    Route::get('/health', [PublicController::class, 'health']);
+    Route::get('/services', [PublicController::class, 'services']);
+    Route::get('/projects', [PublicController::class, 'projects']);
+    Route::get('/clients', [PublicController::class, 'clients']);
+    Route::get('/team', [PublicController::class, 'team']);
+    Route::get('/posts', [PublicController::class, 'posts']);
+    Route::get('/jobs', [PublicController::class, 'jobs']);
+    Route::get('/settings', [PublicController::class, 'settings']);
+    Route::post('/contact', [PublicController::class, 'contact']);
+    Route::post('/track-visit', [PublicController::class, 'trackVisit']);
+});
+
+Route::prefix('admin')->group(function () {
+    Route::post('/login', [AuthController::class, 'login']);
+
+    Route::middleware(AdminAuth::class)->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout']);
+        Route::get('/me', [AuthController::class, 'me']);
+
+        Route::middleware(CheckPermission::class)->group(function () {
+            Route::get('/dashboard', [DashboardController::class, 'index']);
+
+            // Users
+            Route::get('/users', [UserController::class, 'index']);
+            Route::get('/users/get_by_id', [UserController::class, 'get_by_id']);
+            Route::post('/users/add', [UserController::class, 'add']);
+            Route::post('/users/edit', [UserController::class, 'edit']);
+            Route::post('/users/delete', [UserController::class, 'delete']);
+
+            // User Groups
+            Route::get('/usergroup', [UserGroupController::class, 'index']);
+            Route::get('/usergroup/get_by_id', [UserGroupController::class, 'get_by_id']);
+            Route::post('/usergroup/add', [UserGroupController::class, 'add']);
+            Route::post('/usergroup/edit', [UserGroupController::class, 'edit']);
+            Route::post('/usergroup/delete', [UserGroupController::class, 'delete']);
+
+            // Menus
+            Route::get('/menus', [MenuController::class, 'index']);
+            Route::get('/menus/get_by_id', [MenuController::class, 'get_by_id']);
+            Route::post('/menus/add', [MenuController::class, 'add']);
+            Route::post('/menus/edit', [MenuController::class, 'edit']);
+            Route::post('/menus/delete', [MenuController::class, 'delete']);
+
+            // Jobs
+            Route::apiResource('/jobs', JobController::class);
+
+            //Message
+            Route::get('/message', [MessageController::class, 'index']);
+            Route::get('/message/get_by_id', [MessageController::class, 'get_by_id']);
+            Route::post('/message/mark_read', [MessageController::class, 'mark_read']);
+            Route::post('/message/delete', [MessageController::class, 'delete']);
+        });
+    });
+});

@@ -1,0 +1,83 @@
+{
+    "info": {
+        "name": "Wavetek Company Profile API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000/api"
+        },
+        {
+            "key": "token",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "Public",
+            "item": [
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/public/health"
+                    }
+                },
+                {
+                    "name": "List Services",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{base_url}}/public/services"
+                    }
+                },
+                {
+                    "name": "Submit Contact",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            { "key": "Content-Type", "value": "application/json" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Budi\",\n  \"email\": \"budi@example.com\",\n  \"subject\": \"Halo\",\n  \"message\": \"Tes pesan kontak\"\n}"
+                        },
+                        "url": "{{base_url}}/public/contact"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin",
+            "item": [
+                {
+                    "name": "Admin Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            { "key": "Content-Type", "value": "application/json" }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"email\": \"admin@wavetek.co.id\",\n  \"password\": \"password\"\n}"
+                        },
+                        "url": "{{base_url}}/admin/login"
+                    }
+                },
+                {
+                    "name": "Dashboard Summary",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Accept", "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
+                        ],
+                        "url": "{{base_url}}/admin/dashboard"
+                    }
+                }
+            ]
+        }
+    ]
+}
