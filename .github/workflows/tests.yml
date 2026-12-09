@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - backend
   pull_request:
 
 permissions:
@@ -31,8 +32,16 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Setup Application
-        run: composer setup
+      - name: Setup & Test Backend
+        working-directory: backend
+        run: |
+          composer install --no-interaction --prefer-dist
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
 
-      - name: Run CI Checks
-        run: composer ci:check
+      - name: Setup & Build Frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
