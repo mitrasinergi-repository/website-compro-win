@@ -8,10 +8,10 @@ import Dashboard from "./pages/admin/Dashboard";
 import AdminJobs from "./pages/admin/JobAdmin";
 import Login from "./pages/admin/Login";
 import AdminMenus from "./pages/admin/Menus";
-import AdminCompanyProfile from "./pages/admin/CompanyProfile";
 import AdminMessages from "./pages/admin/Messages";
 import AdminPosts from "./pages/admin/Posts";
-import AdminProjects from "./pages/admin/Projects";
+import AdminProjects from "./pages/admin/ProjectAdmin";
+import AdminProjectCategories from "./pages/admin/ProjectCategories";
 import AdminServices from "./pages/admin/Services";
 import AdminSettings from "./pages/admin/Settings";
 import AdminTeam from "./pages/admin/Team";
@@ -23,6 +23,8 @@ import Home from "./pages/public/Home";
 import News from "./pages/public/News";
 import Portfolio from "./pages/public/Portfolio";
 import Services from "./pages/public/Services";
+import AdminGallery from "./pages/admin/GalleryAdmin";
+import AdminCompanyProfile from "./pages/admin/CompanyProfile";
 
 export default function App() {
     return (
@@ -62,7 +64,9 @@ export default function App() {
                                 path="projects"
                                 element={<AdminProjects />}
                             />
+                            {/* <Route path="project-categories" element={<AdminProjectCategories />} /> */}
                             <Route path="clients" element={<AdminClients />} />
+                            <Route path="gallery" element={<AdminGallery />} />
                             <Route path="team" element={<AdminTeam />} />
                             <Route path="posts" element={<AdminPosts />} />
                             <Route
