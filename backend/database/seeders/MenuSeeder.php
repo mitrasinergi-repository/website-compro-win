@@ -38,6 +38,7 @@ class MenuSeeder extends Seeder
             $m(13, 'Menu Management', 'menus',                  'fas fa-bars',         false, 2,    3),
             $m(14, 'Proyek',          'project',                'fas fa-briefcase',    false, null, 8),
             $m(15, 'Hero Section',    'hero',                   'fas fa-images',       false, null, 12),
+            
         ]);
     }
 }

@@ -7,7 +7,14 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use App\Models\CompanyProfile;
+use App\Models\CompanyValue;
+use App\Models\CompanySocialMedia;
+use App\Models\Service;
+use App\Models\Solution;
+use App\Models\ContactMessage;
 use App\Models\JobVacancy;
+
 
 class PublicController extends Controller
 {
@@ -19,10 +26,19 @@ class PublicController extends Controller
         ]);
     }
 
-    public function services(): JsonResponse
+    
+public function services(): JsonResponse
     {
-        return response()->json(['data' => []]);
+    $services = Service::orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Services retrieved successfully',
+        'data' => $services]);
     }
+
 
     public function projects(): JsonResponse
     {
@@ -156,4 +172,44 @@ class PublicController extends Controller
 
         return response()->json(['data' => $jobs]);
     }
+
+    public function companyProfile(): JsonResponse
+    {
+    $companyProfile = CompanyProfile::first();
+
+    return response()->json([
+        'data' => $companyProfile]);
+    }
+
+    public function companyValues(): JsonResponse
+    {
+    $companyValues = CompanyValue::orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
+    return response()->json([
+        'data' => $companyValues]);
+    }
+    public function companySocialMedia(): JsonResponse
+    {
+    $socialMedia = CompanySocialMedia::orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
+    return response()->json([
+        'data' => $socialMedia]);
+    }
+
+    public function solutions(): JsonResponse
+    {
+    $solutions = Solution::orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Solutions retrieved successfully',
+        'data' => $solutions]);
+    }
 }
+
