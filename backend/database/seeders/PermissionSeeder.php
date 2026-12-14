@@ -18,6 +18,10 @@ class PermissionSeeder extends Seeder
             'client'    => ['client', 'client/add', 'client/edit', 'client/delete'],
             'service'   => ['service', 'service/add', 'service/edit', 'service/delete'],
             'message'   => ['message', 'message/get_by_id', 'message/mark_read', 'message/delete'],
+            'project' => ['project', 'project/get_by_id', 'project/add', 'project/edit', 'project/delete', 'project_category', 'project_category/get_by_id', 'project_category/add', 'project_category/edit', 'project_category/delete', 'project_image', 'project_image/add', 'project_image/set_primary', 'project_image/update', 'project_image/delete'],
+            'gallery' => ['gallery/gallery_upload','gallery/gallery_upload/get_gallery','gallery/gallery_upload/data','gallery/gallery_upload/categories','gallery/gallery_upload/placements','gallery/gallery_upload/section','gallery/gallery_upload/update_section','gallery/gallery_upload/add','gallery/gallery_upload/edit','gallery/gallery_upload/delete'],
+            'gallery_category' => ['gallery_category', 'gallery_category/data', 'gallery_category/add', 'gallery_category/edit', 'gallery_category/edit', 'gallery_category/delete'],
+            'gallery_placement' => ['gallery_placement', 'gallery_placement/data', 'gallery_placement/add', 'gallery_placement/edit', 'gallery_placement/delete'],
         ];
 
         foreach ($map as $module => $routes) {

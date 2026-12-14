@@ -11,6 +11,12 @@ use App\Http\Middleware\AdminAuth;
 use App\Http\Middleware\CheckPermission;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\ProjectCategoryController;
+use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\ProjectImageController;
+use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Admin\GalleryCategoryController;
+use App\Http\Controllers\Admin\GalleryPlacementController;
 
 Route::prefix('public')->group(function () {
     Route::get('/health', [PublicController::class, 'health']);
@@ -23,6 +29,11 @@ Route::prefix('public')->group(function () {
     Route::get('/settings', [PublicController::class, 'settings']);
     Route::post('/contact', [PublicController::class, 'contact']);
     Route::post('/track-visit', [PublicController::class, 'trackVisit']);
+    Route::get('/projects/{slug}', [PublicController::class, 'projectDetail']);
+    Route::get('gallery', [Publiccontroller::class, 'gallery']);
+    Route::get('gallery-categories', [PublicController::class, 'galleryCategories']);
+    Route::get('gallery-placements', [PublicController::class, 'galleryPlacements']);
+    Route::get('gallery-section', [PublicController::class, 'gallerySection']);
 });
 
 Route::prefix('admin')->group(function () {
@@ -64,6 +75,54 @@ Route::prefix('admin')->group(function () {
             Route::get('/message/get_by_id', [MessageController::class, 'get_by_id']);
             Route::post('/message/mark_read', [MessageController::class, 'mark_read']);
             Route::post('/message/delete', [MessageController::class, 'delete']);
+
+            // Proyek
+            Route::get('/project', [ProjectController::class, 'index']);
+            Route::get('/project/get_by_id', [ProjectController::class, 'get_by_id']);
+            Route::post('/project/add', [ProjectController::class, 'add']);
+            Route::post('/project/edit', [ProjectController::class, 'edit']);
+            Route::post('/project/delete', [ProjectController::class, 'delete']);
+
+            // 2. Kategori Proyek
+            Route::get('/project_category', [ProjectCategoryController::class, 'index']);
+            Route::get('/project_category/get_by_id', [ProjectCategoryController::class, 'get_by_id']);
+            Route::post('/project_category/add', [ProjectCategoryController::class, 'add']);
+            Route::post('/project_category/edit', [ProjectCategoryController::class, 'edit']);
+            Route::post('/project_category/delete', [ProjectCategoryController::class, 'delete']);
+
+            // 3. Project Images
+            Route::get('/project_image', [ProjectImageController::class, 'index']);
+            Route::post('/project_image/add', [ProjectImageController::class, 'add']);
+            Route::post('/project_image/set_primary', [ProjectImageController::class, 'set_primary']);
+            Route::post('/project_image/update', [ProjectImageController::class, 'update']);
+            Route::post('/project_image/delete', [ProjectImageController::class, 'delete']);
+
+
+            Route::controller(GalleryController::class)->prefix('gallery/gallery_upload')->group(function (){
+                Route::get('get_gallery', 'data');
+                Route::get('data', 'data');
+                Route::get('categories', 'categories');
+                Route::get('placements', 'placements');
+                Route::get('section', 'getSection');
+                Route::post('update_section', 'updateSection');
+                Route::post('add', 'add');
+                Route::post('edit', 'edit');
+                Route::post('delete', 'delete');
+            });
+
+            Route::controller(GalleryCategoryController::class)->prefix('gallery_category')->group(function () {
+                Route::get('data', 'data');
+                Route::post('add', 'add');
+                Route::post('edit', 'edit');
+                Route::post('delete', 'delete');
+            });
+
+            Route::controller(GalleryPlacementController::class)->prefix('gallery_placement')->group(function () {
+                Route::get('data', 'data');
+                Route::post('add', 'add');
+                Route::post('edit', 'edit');
+                Route::post('delete', 'delete');
+            });
         });
     });
 });

@@ -13,6 +13,7 @@ import {
     MonitorPlay,
     Settings,
     Shield,
+    Tag,
     UserCheck,
     Users,
 } from 'lucide-react';
@@ -28,9 +29,12 @@ const ROUTE_ALIASES = {
     client: '/admin/clients',
     service: '/admin/services',
     project: '/admin/projects',
+    // project_category: '/admin/project-categories',
     message: '/admin/messages',
     compro: '/admin/settings',
     config_mail: '/admin/settings',
+    gallery: '/admin/gallery',
+    'gallery/gallery_upload' : '/admin/gallery',
 };
 
 function resolveAdminPath(route) {

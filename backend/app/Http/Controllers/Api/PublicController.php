@@ -8,6 +8,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use App\Models\JobVacancy;
+use App\Models\Gallery;
+use App\Models\GalleryCategory;
+use App\Models\galleryPlacements;
 
 class PublicController extends Controller
 {
@@ -24,10 +27,10 @@ class PublicController extends Controller
         return response()->json(['data' => []]);
     }
 
-    public function projects(): JsonResponse
-    {
-        return response()->json(['data' => []]);
-    }
+    // public function projects(): JsonResponse
+    // {
+    //     return response()->json(['data' => []]);
+    // }
 
     public function clients(): JsonResponse
     {
@@ -155,5 +158,148 @@ class PublicController extends Controller
             ->get();
 
         return response()->json(['data' => $jobs]);
+    }
+
+    public function projects(): JsonResponse
+    {
+        if (! Schema::hasTable('projects')) {
+            return response()->json(['data' => [], 'categories' => []]);
+        }
+
+        $projects = Project::visiblePublic()->get;
+        $categories = Schema::hasTable('Project_categories')
+            ? ProjectCategory::orderBy('sort_order')->orderBy('id')->get(['id', 'name', 'name_en'])
+            : [];
+
+        return response()->json([
+            'data' => $projects,
+            'categories' => $categories,
+        ]);
+    }
+
+    public function projectDetail(string $slug): JsonResponse
+    {
+        if (! Schema::hasTable('projects')) {
+            return response()->json(['message' => 'Not found'], 404);
+        }
+
+        $project = Project::visiblePublic()
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        return response()->json([
+            'data' => $project,
+        ]);
+    }
+
+    public function gallery(Request $request): JsonResponse
+    {
+        if (! Schema::hasTable('gallery')) {
+            return response()->json([]);
+        }
+
+        $lang = $request->input('lang', 'id') === 'en' ? 'en' : 'id';
+
+        $query = Gallery::with(['category:id,name,name_en', 'placement:id,name'])
+            ->orderBy('sort_order')
+            ->orderBy('id');
+
+        if ($request->filled('category_id')) {
+            $query->where('category_id', (int) $request->input('category_id'));
+        }
+
+        if ($request->filled('placement_id')) {
+            $query->where('placement_id', (int) $request->input('placement_id'));
+        }
+
+        $rows = $query->get()->map(function (Gallery $g) use ($lang) {
+            $title = $lang === 'en' && ! empty($g->title_en) ? $g->title_en : $g->title_id;
+            $desc = $lang === 'en' && ! empty($g->description_en) ? $g->description_en : $g->description_id;
+            $catName = $g->category
+                ? ($lang === 'en' && ! empty($g->category->name_en) ? $g->category->name_en : $g->category->name)
+                : null;
+
+            return [
+                'id' => $g->id,
+                'title' => $title,
+                'title_id' => $g->title_id,
+                'title_en' => $g->title_en,
+                'description' => $desc,
+                'description_id' => $g->description_id,
+                'description_en' => $g->description_en,
+                'category_id' => $g->category_id,
+                'category' => $g->category ? [
+                    'id' => $g->category->id,
+                    'name' => $catName,
+                ] : null,
+                'placement_id' => $g->placement_id,
+                'placement' => $g->placement ? [
+                    'id' => $g->placement->id,
+                    'name' => $g->placement->name,
+                ] : null,
+                'image' => $g->image,
+                'image_url' => $g->image_url,
+                'sort_order' => $g->sort_order,
+                'created_at' => $g->created_at,
+            ];
+        });
+
+        return response()->json($rows);
+    }
+
+    public function galleryCategories(Request $request): JsonResponse
+    {
+        if (! Schema::hasTable('gallery_categories')) {
+            return response()->json([]);
+        }
+
+        $lang = $request->input('lang', 'id') === 'en' ? 'en' : 'id';
+
+        $rows = GalleryCategory::orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (GalleryCategory $c) => [
+                'id' => $c->id,
+                'name' => $lang === 'en' && ! empty($c->name_en) ? $c->name_en : $c->name,
+                'name_id' => $c->name,
+                'name_en' => $c->name_en,
+            ]);
+
+        return response()->json($rows);
+    }
+
+    public function galleryPlacements(): JsonResponse
+    {
+        if (! Schema::hasTable('gallery_placements')) {
+            return response()->json([]);
+        }
+
+        return response()->json(
+            GalleryPlacement::orderBy('sort_order')
+                ->orderBy('id')
+                ->get(['id', 'name'])
+        );
+    }
+
+    public function gallerySection(Request $request): JsonResponse
+    {
+        $lang = $request->input('lang', 'id') === 'en' ? 'en' : 'id';
+        $section = Schema::hasTable('page_sections')
+            ? PageSection::where('section_key', 'gallery')->first()
+            : null;
+
+        if (! $section) {
+            return response()->json([
+                'title' => $lang === 'en' ? 'Moments in Our Journey' : 'Momen dalam Perjalanan Kami',
+                'description' => $lang === 'en'
+                    ? 'Documentation of various activities, projects, and important milestones in the journey of PT. Wavetek.'
+                    : 'Dokumentasi berbagai aktivitas, proyek, dan pencapaian penting dalam perjalanan PT. Wavetek.',
+            ]);
+        }
+
+        return response()->json([
+            'title' => $lang === 'en' && ! empty($section->title_en) ? $section->title_en : $section->title_id,
+            'description' => $lang === 'en' && ! empty($section->description_en) ? $section->description_en : $section->description_id,
+        ]);
     }
 }
