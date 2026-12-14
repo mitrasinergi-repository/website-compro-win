@@ -8,6 +8,7 @@ class Solution extends Model
 {
     protected $fillable = [
         'icon',
+        'cover_image',
         'title_id',
         'title_en',
         'short_description_id',
@@ -16,4 +17,15 @@ class Solution extends Model
         'full_description_en',
         'sort_order',
     ];
+
+    protected $appends = [
+        'cover_image_url',
+    ];
+
+    public function getCoverImageUrlAttribute(): ?string
+    {
+        return $this->cover_image
+            ? asset('storage/' . $this->cover_image)
+            : null;
+    }
 }

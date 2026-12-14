@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Solution;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SolutionController extends Controller
 {
@@ -27,6 +28,7 @@ class SolutionController extends Controller
     {
         $validated = $request->validate([
             'icon' => 'nullable|string|max:100',
+            'cover_image' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
             'title_id' => 'required|string|max:255',
             'title_en' => 'required|string|max:255',
             'short_description_id' => 'nullable|string',
@@ -35,6 +37,11 @@ class SolutionController extends Controller
             'full_description_en' => 'required|string',
             'sort_order' => 'nullable|integer|min:0',
         ]);
+
+        $coverImagePath = $request->file('cover_image')
+            ->store('solutions', 'public');
+
+        $validated['cover_image'] = $coverImagePath;
 
         $solution = Solution::create($validated);
 
@@ -59,6 +66,7 @@ class SolutionController extends Controller
 
         $validated = $request->validate([
             'icon' => 'sometimes|nullable|string|max:100',
+            'cover_image' => 'sometimes|image|mimes:jpg,jpeg,png,webp|max:5120',
             'title_id' => 'sometimes|required|string|max:255',
             'title_en' => 'sometimes|required|string|max:255',
             'short_description_id' => 'sometimes|nullable|string',
@@ -68,7 +76,24 @@ class SolutionController extends Controller
             'sort_order' => 'sometimes|nullable|integer|min:0',
         ]);
 
-        $solution->update($validated);
+        // Replace cover image if a new image is uploaded
+        if ($request->hasFile('cover_image')) {
+            $oldCoverImage = $solution->cover_image;
+
+            $newCoverImage = $request->file('cover_image')
+                ->store('solutions', 'public');
+
+            $validated['cover_image'] = $newCoverImage;
+
+            $solution->update($validated);
+
+            // Delete old image after successful update
+            if ($oldCoverImage) {
+                Storage::disk('public')->delete($oldCoverImage);
+            }
+        } else {
+            $solution->update($validated);
+        }
 
         return response()->json([
             'success' => true,
@@ -89,7 +114,14 @@ class SolutionController extends Controller
             ], 404);
         }
 
+        $coverImage = $solution->cover_image;
+
         $solution->delete();
+
+        // Delete cover image from storage
+        if ($coverImage) {
+            Storage::disk('public')->delete($coverImage);
+        }
 
         return response()->json([
             'success' => true,

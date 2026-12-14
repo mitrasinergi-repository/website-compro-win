@@ -210,7 +210,7 @@ class PublicController extends Controller
     }
 
     public function solutions(): JsonResponse
-    {
+{
     $solutions = Solution::orderBy('sort_order')
         ->orderBy('id')
         ->get();
@@ -218,8 +218,9 @@ class PublicController extends Controller
     return response()->json([
         'success' => true,
         'message' => 'Solutions retrieved successfully',
-        'data' => $solutions]);
-    }
+        'data' => $solutions,
+    ]);
+}
 
 
     public function projects(): JsonResponse
