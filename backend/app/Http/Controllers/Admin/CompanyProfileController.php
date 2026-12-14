@@ -10,9 +10,14 @@ class CompanyProfileController extends Controller
 {
 
     // Get company profile data.
-     public function show()
+    public function show()
     {
-        $companyProfile = CompanyProfile::first();
+        $companyProfile = CompanyProfile::with([
+            'aboutImage1',
+            'aboutImage2',
+            'aboutImage3',
+            'visionMissionImage',
+        ])->first();
 
         if (!$companyProfile) {
             return response()->json([
@@ -48,6 +53,11 @@ class CompanyProfileController extends Controller
             'tagline_en' => 'nullable|string|max:500',
             'tagline_subtitle_id' => 'nullable|string',
             'tagline_subtitle_en' => 'nullable|string',
+
+            'about_image_1_id' => 'nullable|integer|exists:gallery,id',
+            'about_image_2_id' => 'nullable|integer|exists:gallery,id',
+            'about_image_3_id' => 'nullable|integer|exists:gallery,id',
+            'vision_mission_image_id' => 'nullable|integer|exists:gallery,id',
         ]);
 
         $companyProfile = CompanyProfile::first();
@@ -62,7 +72,12 @@ class CompanyProfileController extends Controller
 
         return response()->json([
             'message' => 'Company profile updated successfully.',
-            'data' => $companyProfile->fresh(),
+            'data' => $companyProfile->fresh()->load([
+                'aboutImage1',
+                'aboutImage2',
+                'aboutImage3',
+                'visionMissionImage',
+            ]),
         ]);
     }
 }
