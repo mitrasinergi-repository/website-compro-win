@@ -11,7 +11,8 @@ class ServiceController extends Controller
     // Get all services
     public function index()
     {
-        $services = Service::orderBy('sort_order')
+        $services = Service::with('gallery')
+            ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
 
@@ -32,9 +33,14 @@ class ServiceController extends Controller
             'detail_en' => 'required|string',
             'icon' => 'nullable|string|max:100',
             'sort_order' => 'nullable|integer|min:0',
+            'gallery_id' => 'nullable|integer|exists:gallery,id',
+
         ]);
 
         $service = Service::create($validated);
+
+        $service->load('gallery');
+
 
         return response()->json([
             'success' => true,
@@ -62,14 +68,17 @@ class ServiceController extends Controller
             'detail_en' => 'sometimes|required|string',
             'icon' => 'sometimes|nullable|string|max:100',
             'sort_order' => 'sometimes|nullable|integer|min:0',
+            'gallery_id' => 'sometimes|nullable|integer|exists:gallery,id',
         ]);
 
         $service->update($validated);
 
+            $service->load('gallery');
+
         return response()->json([
             'success' => true,
             'message' => 'Service updated successfully',
-            'data' => $service->fresh(),
+            'data' => $service,
         ]);
     }
 

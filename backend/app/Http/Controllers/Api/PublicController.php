@@ -33,17 +33,21 @@ class PublicController extends Controller
     }
 
     
-public function services(): JsonResponse
-    {
-    $services = Service::orderBy('sort_order')
-        ->orderBy('id')
-        ->get();
 
-    return response()->json([
-        'success' => true,
-        'message' => 'Services retrieved successfully',
-        'data' => $services]);
+    public function services(): JsonResponse
+    {
+        $services = Service::with('gallery')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Services retrieved successfully',
+            'data' => $services,
+        ]);
     }
+
 
     // public function projects(): JsonResponse
     // {
