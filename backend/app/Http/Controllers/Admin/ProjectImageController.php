@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Project;
 use App\Models\ProjectImage;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -11,71 +10,88 @@ use Illuminate\Support\Facades\Storage;
 
 class ProjectImageController extends Controller
 {
-    //GET /api/admin/project_image?project_id=1
+    // GET /api/admin/project_image?project_id=1
     public function index(Request $request): JsonResponse
     {
-        $projectId = $request->validate([
-            'project_id' => 'required|integer|exists:project,id', 
-        ])['project_id'];
+        $validated = $request->validate([
+            'project_id' => ['required', 'integer', 'exists:projects,id'],
+        ]);
 
-        $project = Project::findOrFail($projectId);
-        $images = ProjectImage::where('project_id', $projectId)
+        $images = ProjectImage::where('project_id', $validated['project_id'])
             ->orderByDesc('is_primary')
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
 
         return response()->json([
-            'project' => [
-                'id' => $project->id,
-                'title' => $project->title,
-            ],
-            'image' => $images,
+            'images' => $images,
         ]);
     }
 
-    //POST /api/admin/project_image/add
+    // POST /api/admin/project_image/add
     public function add(Request $request): JsonResponse
     {
-        $validate = $request->validate([
-            'project_id' => ['required', 'integer', 'exists:project,id'],
-            'caption' => ['nullable', 'string', 'max:200'],
-            'images' => ['required', 'array', 'min:1'],
-            'images.*' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5200'],
+        $validated = $request->validate([
+            'project_id' => ['required', 'integer', 'exists:projects,id'],
+            'caption'    => ['nullable', 'string', 'max:255'],
         ]);
 
-        $projectId = (int) $validate['project_id'];
+        // Ambil dari 'images' (sesuai fd.append('images[]', file) di AdminProjects.jsx)
+        $rawFiles = $request->file('images')
+            ?? $request->file('image')
+            ?? $request->file('photos');
+
+        $files = is_array($rawFiles)
+            ? $rawFiles
+            : ($rawFiles ? [$rawFiles] : []);
+
+        if (empty($files)) {
+            return response()->json([
+                'message' => 'File gambar tidak diterima server. Pastikan format JPG/PNG/WEBP dan ukuran file tidak melebihi batas upload PHP.',
+            ], 422);
+        }
+
+        $request->validate([
+            'images'   => ['nullable', 'array'],
+            'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+        ]);
+
+        $projectId = (int) $validated['project_id'];
         $hasPrimary = ProjectImage::where('project_id', $projectId)
             ->where('is_primary', true)
             ->exists();
 
-        $nextOrder = (int) (ProjectImage::where('project_id', $projectId)->max('sort_order') ?? 0) + 1;
+        $nextOrder = (int) (ProjectImage::where('project_id', $projectId)->max('sort_order') ?? 0);
         $created = [];
 
-        foreach ($request->file('image') as $idx => $file) {
-            $path = $file->store('project', 'public');
-            $isPrimary = ! $hasPrimary && $idx === 0;
+        foreach ($files as $index => $file) {
+            if (! $file || ! $file->isValid()) {
+                continue;
+            }
 
-            $created[] = ProjecImage::create([
-                'project_id' =>$projectId,
-                'image' => $path,
-                'caption' => $validate['caption'] ?? null,
-                'is_primary' => $hasPrimary,
-                'sort_order' => $sortOrder + $idx,
+            $path = $file->store('projects/images', 'public');
+            $nextOrder++;
+
+            $created[] = ProjectImage::create([
+                'project_id' => $projectId,
+                'image'      => $path,
+                'caption'    => $validated['caption'] ?? null,
+                'is_primary' => ! $hasPrimary && $index === 0,
+                'sort_order' => $nextOrder,
             ]);
         }
 
         return response()->json([
-            'message' => count($created) . 'foto berhasil di unggah.',
-            'data' => $created,
+            'message' => 'Foto proyek berhasil diunggah.',
+            'images'  => $created,
         ], 201);
     }
 
-    //POST /api/admin/project_image/set_primary
+    // POST /api/admin/project_image/set_primary
     public function set_primary(Request $request): JsonResponse
     {
         $id = $request->validate([
-            'id' => 'required|integer|exists:project_images,id',
+            'id' => ['required', 'integer', 'exists:project_images,id'],
         ])['id'];
 
         $image = ProjectImage::findOrFail($id);
@@ -86,36 +102,37 @@ class ProjectImageController extends Controller
         $image->update(['is_primary' => true]);
 
         return response()->json([
-            'message' => 'Gambar utama (cover) berhasil diperbarui.',
+            'message' => 'Cover utama proyek berhasil diperbarui.',
+            'data'    => $image->fresh(),
         ]);
     }
 
-    //POST /api/admin/project_image/update
+    // POST /api/admin/project_image/update
     public function update(Request $request): JsonResponse
     {
-        $validate = $request->validate([
-            'id' => ['required', 'integer', 'exists:project_image,id'],
-            'caption' => ['nullable', 'string', 'max:200'],
+        $validated = $request->validate([
+            'id'         => ['required', 'integer', 'exists:project_images,id'],
+            'caption'    => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $image = ProjectImage::findOrFail($validate['id']);
+        $image = ProjectImage::findOrFail($validated['id']);
         $image->update([
-            'caption' => $validate['caption'] ?? null,
-            'sort_order' => (int) ($validate['sort_order'] ?? $image->sort_order),
+            'caption'    => $validated['caption'] ?? $image->caption,
+            'sort_order' => $validated['sort_order'] ?? $image->sort_order,
         ]);
 
         return response()->json([
-            'message' => 'Detail foto berhasil diperbaui.',
-            'data' => $image,
+            'message' => 'Detail foto berhasil diperbarui.',
+            'data'    => $image->fresh(),
         ]);
     }
 
-    //POST /api/admin/project_image/delete
+    // POST /api/admin/project_image/delete
     public function delete(Request $request): JsonResponse
     {
         $id = $request->validate([
-            'id' => 'required|integer|exists:project_image,id',
+            'id' => ['required', 'integer', 'exists:project_images,id'],
         ])['id'];
 
         $image = ProjectImage::findOrFail($id);
@@ -128,18 +145,20 @@ class ProjectImageController extends Controller
 
         $image->delete();
 
+        // Jika cover utama dihapus, jadikan foto berikutnya sebagai cover utama
         if ($wasPrimary) {
-            $nextImage = Project::where('project_id', $projectId)
+            $nextImage = ProjectImage::where('project_id', $projectId)
                 ->orderBy('sort_order')
                 ->orderBy('id')
                 ->first();
+
             if ($nextImage) {
                 $nextImage->update(['is_primary' => true]);
             }
         }
 
         return response()->json([
-            'message' => 'Foto proyek berhasil di hapus'
+            'message' => 'Foto proyek berhasil dihapus.',
         ]);
     }
 }

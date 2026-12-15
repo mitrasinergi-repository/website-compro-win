@@ -56,7 +56,7 @@ class ProjectController extends Controller
     //GET /api/admin/project/get_by_id
     public function get_by_id(Request $request): JsonResponse
     {
-        $id = $request->validate(['id' => 'required|integer|exists:project,id'])['id'];
+        $id = $request->validate(['id' => 'required|integer|exists:projects,id'])['id'];
         $project = Project::with(['category', 'images'])->findOrFail($id);
 
         return response()->json([
