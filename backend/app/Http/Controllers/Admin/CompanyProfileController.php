@@ -19,11 +19,11 @@ class CompanyProfileController extends Controller
             'visionMissionImage',
         ])->first();
 
-        if (!$companyProfile) {
-            return response()->json([
-                'message' => 'Company profile data not found.',
-            ], 404);
-        }
+        // if (!$companyProfile) {
+        //     return response()->json([
+        //         'message' => 'Company profile data not found.',
+        //     ], 404);
+        // }
 
         return response()->json([
             'message' => 'Company profile data retrieved successfully.',

@@ -27,6 +27,8 @@ import Portfolio from "./pages/public/Portfolio";
 import Services from "./pages/public/Services";
 import AdminGallery from "./pages/admin/GalleryAdmin";
 import AdminCompanyProfile from "./pages/admin/CompanyProfile";
+import AdminProducts from './pages/admin/ProductAdmin';
+import ConfigMailAdmin from './pages/admin/ConfigMailAdmin';
 
 export default function App() {
     return (
