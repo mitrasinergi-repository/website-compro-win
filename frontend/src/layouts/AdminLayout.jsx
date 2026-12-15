@@ -94,7 +94,7 @@ export default function AdminLayout() {
     return (
         <div className="flex min-h-screen bg-slate-50">
             {/* Sidebar */}
-            <aside className="flex w-60 shrink-0 flex-col justify-between border-r border-slate-200 bg-white p-4">
+            <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col justify-between overflow-y-auto border-r border-slate-200 bg-white p-4">
                 <div>
                     <div className="mb-1 px-2 text-lg font-semibold text-slate-800">
                         Panel Admin
