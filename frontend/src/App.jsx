@@ -24,6 +24,7 @@ import News from './pages/public/News';
 import Portfolio from './pages/public/Portfolio';
 import Services from './pages/public/Services';
 import AdminGallery from './pages/admin/GalleryAdmin';
+import AdminProducts from './pages/admin/ProductAdmin';
 
 export default function App() {
     return (
@@ -56,6 +57,7 @@ export default function App() {
                             {/* <Route path="project-categories" element={<AdminProjectCategories />} /> */}
                             <Route path="clients" element={<AdminClients />} />
                             <Route path="gallery" element={<AdminGallery />} />
+                            <Route path="products" element={<AdminProducts />} />
                             <Route path="team" element={<AdminTeam />} />
                             <Route path="posts" element={<AdminPosts />} />
                             <Route path="messages" element={<AdminMessages />} />

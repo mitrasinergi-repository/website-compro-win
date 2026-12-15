@@ -35,6 +35,8 @@ const ROUTE_ALIASES = {
     config_mail: '/admin/settings',
     gallery: '/admin/gallery',
     'gallery/gallery_upload' : '/admin/gallery',
+    product: '/admin/products',
+    'product/product_list' : '/admin/products',
 };
 
 function resolveAdminPath(route) {

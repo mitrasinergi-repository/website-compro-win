@@ -17,6 +17,8 @@ use App\Http\Controllers\Admin\ProjectImageController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\GalleryCategoryController;
 use App\Http\Controllers\Admin\GalleryPlacementController;
+use App\Http\Controllers\Admin\ProductCategoryController;
+use App\Http\Controllers\Admin\ProductController;
 
 Route::prefix('public')->group(function () {
     Route::get('/health', [PublicController::class, 'health']);
@@ -118,6 +120,24 @@ Route::prefix('admin')->group(function () {
             });
 
             Route::controller(GalleryPlacementController::class)->prefix('gallery_placement')->group(function () {
+                Route::get('data', 'data');
+                Route::post('add', 'add');
+                Route::post('edit', 'edit');
+                Route::post('delete', 'delete');
+            });
+
+            Route::controller(ProductController::class)->prefix('product/product_list')->group(function () {
+                Route::get('get_product', 'data');
+                Route::get('data', 'data');
+                Route::get('categories', 'categories');
+                Route::get('section', 'getSection');
+                Route::post('update_section', 'updateSection');
+                Route::post('add', 'add');
+                Route::post('edit', 'edit');
+                Route::post('delete', 'delete');
+            });
+
+            Route::controller(ProductCategoryController::class)->prefix('product_category')->group(function () {
                 Route::get('data', 'data');
                 Route::post('add', 'add');
                 Route::post('edit', 'edit');

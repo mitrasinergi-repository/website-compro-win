@@ -302,4 +302,112 @@ class PublicController extends Controller
             'description' => $lang === 'en' && ! empty($section->description_en) ? $section->description_en : $section->description_id,
         ]);
     }
+
+    public function products(Request $request): JsonResponse
+    {
+        $lang = $request->input('lang', 'id') === 'en' ? 'en' : 'id';
+
+        $defaultSection = [
+            'title' => $lang === 'en'
+                ? 'Connecting Devices, Streaming Operational Intelligence'
+                : 'Menghubungkan Perangkat, Mengalirkan Inteligensi Operasional',
+            'description' => $lang === 'en'
+                ? 'We deliver an integrated suite of software and technologies from selected global partners to complement and optimize your digital infrastructure performance.'
+                : 'Kami menghadirkan rangkaian perangkat lunak dan teknologi terpadu dari mitra global pilihan untuk melengkapi serta mengoptimalkan kinerja infrastruktur digital Anda.',
+        ];
+
+        $sectionRow = Schema::hasTable('page_sections')
+            ? PageSection::where('section_key', 'products')->first()
+            : null;
+
+        $section = $sectionRow ? [
+            'title' => $lang === 'en' && ! empty($sectionRow->title_en) ? $sectionRow->title_en : $sectionRow->title_id,
+            'description' => $lang === 'en' && ! empty($sectionRow->description_en) ? $sectionRow->description_en : $sectionRow->description_id,
+        ] : $defaultSection;
+
+        if (! Schema::hasTable('products')) {
+            return response()->json([
+                'section' => $section,
+                'categories' => [],
+                'data' => [],
+            ]);
+        }
+
+        $categories = Schema::hasTable('product_categories')
+            ? ProductCategory::orderBy('sort_order')->orderBy('id')->get()->map(fn (ProductCategory $c) => [
+                'id' => $c->id,
+                'name' => $lang === 'en' && ! empty($c->name_en) ? $c->name_en : $c->name,
+                'name_id' => $c->name,
+                'name_en' => $c->name_en,
+            ])
+            : [];
+
+        $query = Product::visiblePublic();
+        if ($request->filled('category_id')) {
+            $query->where('category_id', (int) $request->input('category_id'));
+        }
+
+        $products = $query->get()->map(function (Product $p) use ($lang) {
+            $catName = $p->category
+                ? ($lang === 'en' && ! empty($p->category->name_en) ? $p->category->name_en : $p->category->name)
+                : null;
+            $badge = $lang === 'en' && ! empty($p->industry_tag_en)
+                ? $p->industry_tag_en
+                : ($p->industry_tag ?: $catName);
+
+            return [
+                'id' => $p->id,
+                'category_id' => $p->category_id,
+                'category_name' => $catName,
+                'badge' => $badge,
+                'name' => $lang === 'en' && ! empty($p->name_en) ? $p->name_en : $p->name,
+                'slug' => $p->slug,
+                'principal_name' => $p->principal_name,
+                'summary' => $lang === 'en' && ! empty($p->summary_en) ? $p->summary_en : $p->summary,
+                'description' => $lang === 'en' && ! empty($p->description_en) ? $p->description_en : $p->description,
+                'features' => $lang === 'en' && ! empty($p->features_en) ? $p->features_en : ($p->features ?? []),
+                'image_url' => $p->image_url,
+                'datasheet_url' => $p->datasheet_url,
+                'is_featured' => (bool) $p->is_featured,
+            ];
+        });
+
+        return response()->json([
+            'section' => $section,
+            'categories' => $categories,
+            'data' => $products,
+        ]);
+    }
+
+    public function productDetail(Request $request, string $slug): JsonResponse
+    {
+        if (! Schema::hasTable('products')) {
+            return response()->json(['message' => 'Not found'], 404);
+        }
+
+        $lang = $request->input('lang', 'id') === 'en' ? 'en' : 'id';
+        $p = Product::visiblePublic()->where('slug', $slug)->firstOrFail();
+
+        $catName = $p->category
+            ? ($lang === 'en' && ! empty($p->category->name_en) ? $p->category->name_en : $p->category->name)
+            : null;
+
+        return response()->json([
+            'data' => [
+                'id' => $p->id,
+                'category_id' => $p->category_id,
+                'category_name' => $catName,
+                'badge' => ($lang === 'en' && ! empty($p->industry_tag_en) ? $p->industry_tag_en : $p->industry_tag) ?: $catName,
+                'name' => $lang === 'en' && ! empty($p->name_en) ? $p->name_en : $p->name,
+                'slug' => $p->slug,
+                'principal_name' => $p->principal_name,
+                'summary' => $lang === 'en' && ! empty($p->summary_en) ? $p->summary_en : $p->summary,
+                'description' => $lang === 'en' && ! empty($p->description_en) ? $p->description_en : $p->description,
+                'features' => $lang === 'en' && ! empty($p->features_en) ? $p->features_en : ($p->features ?? []),
+                'image_url' => $p->image_url,
+                'datasheet_url' => $p->datasheet_url,
+                'is_featured' => (bool) $p->is_featured,
+            ],
+        ]);
+    }
 }

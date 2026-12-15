@@ -22,6 +22,8 @@ class PermissionSeeder extends Seeder
             'gallery' => ['gallery/gallery_upload','gallery/gallery_upload/get_gallery','gallery/gallery_upload/data','gallery/gallery_upload/categories','gallery/gallery_upload/placements','gallery/gallery_upload/section','gallery/gallery_upload/update_section','gallery/gallery_upload/add','gallery/gallery_upload/edit','gallery/gallery_upload/delete'],
             'gallery_category' => ['gallery_category', 'gallery_category/data', 'gallery_category/add', 'gallery_category/edit', 'gallery_category/edit', 'gallery_category/delete'],
             'gallery_placement' => ['gallery_placement', 'gallery_placement/data', 'gallery_placement/add', 'gallery_placement/edit', 'gallery_placement/delete'],
+            'product' => ['product/product_list','product/product_list/get_product','product/product_list/data','product/product_list/categories','product/product_list/section','product/product_list/update_section','product/product_list/add','product/product_list/edit','product/product_list/delete'],
+            'product_category' => ['product_category','product_category/data','product_category/add','product_category/edit','product_category/delete'],
         ];
 
         foreach ($map as $module => $routes) {
