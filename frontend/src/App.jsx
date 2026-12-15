@@ -25,6 +25,7 @@ import Portfolio from './pages/public/Portfolio';
 import Services from './pages/public/Services';
 import AdminGallery from './pages/admin/GalleryAdmin';
 import AdminProducts from './pages/admin/ProductAdmin';
+import ConfigMailAdmin from './pages/admin/ConfigMailAdmin';
 
 export default function App() {
     return (
@@ -61,6 +62,7 @@ export default function App() {
                             <Route path="team" element={<AdminTeam />} />
                             <Route path="posts" element={<AdminPosts />} />
                             <Route path="messages" element={<AdminMessages />} />
+                            <Route path="config-email" element={<ConfigMailAdmin />} />
                             <Route path="settings" element={<AdminSettings />} />
 
                             {/* Modul User Management */}

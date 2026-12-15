@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\GalleryCategoryController;
 use App\Http\Controllers\Admin\GalleryPlacementController;
 use App\Http\Controllers\Admin\ProductCategoryController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\MailConfigController;
 
 Route::prefix('public')->group(function () {
     Route::get('/health', [PublicController::class, 'health']);
@@ -142,6 +143,13 @@ Route::prefix('admin')->group(function () {
                 Route::post('add', 'add');
                 Route::post('edit', 'edit');
                 Route::post('delete', 'delete');
+            });
+
+            Route::controller(MailConfigController::class)->prefix('config_mail')->group(function () {
+                Route::get('/', 'index');
+                Route::get('data', 'index');
+                Route::post('save', 'save');
+                Route::post('update', 'save');
             });
         });
     });

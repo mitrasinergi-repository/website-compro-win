@@ -32,7 +32,7 @@ const ROUTE_ALIASES = {
     // project_category: '/admin/project-categories',
     message: '/admin/messages',
     compro: '/admin/settings',
-    config_mail: '/admin/settings',
+    config_mail: '/admin/config-email',
     gallery: '/admin/gallery',
     'gallery/gallery_upload' : '/admin/gallery',
     product: '/admin/products',
