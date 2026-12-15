@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Toaster } from "sonner";
 import { AuthProvider } from "./auth/AuthContext";
 import { GuestOnly, RequireAuth, RequirePermission } from "./auth/guards";
 import AdminLayout from "./layouts/AdminLayout";
@@ -13,6 +14,7 @@ import AdminPosts from "./pages/admin/Posts";
 import AdminProjects from "./pages/admin/ProjectAdmin";
 import AdminProjectCategories from "./pages/admin/ProjectCategories";
 import AdminServices from "./pages/admin/Services";
+import AdminSolutions from "./pages/admin/Solutions";
 import AdminSettings from "./pages/admin/Settings";
 import AdminTeam from "./pages/admin/Team";
 import AdminUserGroups from "./pages/admin/UserGroups";
@@ -30,6 +32,7 @@ export default function App() {
     return (
         <AuthProvider>
             <BrowserRouter>
+            <Toaster position="top-right" richColors />
                 <Routes>
                     {/* Halaman Publik */}
                     <Route element={<PublicLayout />}>
@@ -59,6 +62,10 @@ export default function App() {
                             <Route
                                 path="services"
                                 element={<AdminServices />}
+                            />
+                            <Route
+                                path="solutions"
+                                element={<AdminSolutions />}
                             />
                             <Route
                                 path="projects"

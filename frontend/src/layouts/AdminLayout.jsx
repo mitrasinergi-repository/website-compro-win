@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
     Briefcase,
+    Lightbulb,
     Building2,
     ChevronDown,
     ChevronUp,
@@ -28,6 +29,8 @@ const ROUTE_ALIASES = {
     jobs: "/admin/jobs",
     client: "/admin/clients",
     service: "/admin/services",
+    solution: "/admin/solutions",
+    solutions: "/admin/solutions",
     project: "/admin/projects",
     // project_category: '/admin/project-categories',
     message: "/admin/messages",
@@ -48,6 +51,8 @@ function resolveAdminPath(route) {
 function renderMenuIcon(iconName) {
     const key = String(iconName || "").toLowerCase();
     if (key.includes("home")) return <Home className="h-4 w-4 shrink-0" />;
+    if (key.includes("lightbulb") || key.includes("box"))
+        return <Lightbulb className="h-4 w-4 shrink-0" />;
     if (key.includes("user-lock") || key.includes("lock"))
         return <Lock className="h-4 w-4 shrink-0" />;
     if (key.includes("shield")) return <Shield className="h-4 w-4 shrink-0" />;
