@@ -7,12 +7,24 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use App\Models\CompanyProfile;
+use App\Models\CompanyValue;
+use App\Models\CompanySocialMedia;
+use App\Models\Service;
+use App\Models\Solution;
+use App\Models\ContactMessage;
 use App\Models\JobVacancy;
 use App\Models\Gallery;
 use App\Models\GalleryCategory;
-use App\Models\galleryPlacements;
+use App\Models\GalleryPlacement;
 use App\Models\MailConfig;
 use Illuminate\Support\Facades\Mail;
+use App\Models\Product;
+use App\Models\ProductCategory;
+use App\Models\Project;
+use App\Models\ProjectCategory;
+use App\Models\PageSection;
+
 
 class PublicController extends Controller
 {
@@ -26,8 +38,18 @@ class PublicController extends Controller
 
     public function services(): JsonResponse
     {
-        return response()->json(['data' => []]);
+        $services = Service::with('gallery')
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Services retrieved successfully',
+            'data' => $services,
+        ]);
     }
+
 
     // public function projects(): JsonResponse
     // {
@@ -105,14 +127,14 @@ class PublicController extends Controller
             try {
                 Mail::raw(
                     "Pesan baru dari website:\n\n" .
-                    "Nama: {$contactMessage->name}\n" .
-                    "Email: {$contactMessage->email}\n" .
-                    "Subjek: {$contactMessage->subject}\n" .
-                    "Pesan: {$contactMessage->message}",
-                    function ($mail) use ($mailConfig, $contactMessage) {
+                    "Nama: {$contact->name}\n" .
+                    "Email: {$contact->email}\n" .
+                    "Subjek: {$contact->subject}\n" .
+                    "Pesan: {$contact->message}",
+                    function ($mail) use ($mailConfig, $contact) {
                         $mail->to($mailConfig->to_email)
-                            ->replyTo($contactMessage->email, $contactMessage->name)
-                            ->subject('[Website Contact] ' . ($contactMessage-> subject ?: 'Pesan Baru'));
+                            ->replyTo($contact->email, $contact->name)
+                            ->subject('[Website Contact] ' . ($contact->subject ?: 'Pesan Baru'));
                     }
                 );
             } catch (\Throwable $e) {
@@ -183,14 +205,55 @@ class PublicController extends Controller
         return response()->json(['data' => $jobs]);
     }
 
+    public function companyProfile(): JsonResponse
+    {
+    $companyProfile = CompanyProfile::first();
+
+    return response()->json([
+        'data' => $companyProfile]);
+    }
+
+    public function companyValues(): JsonResponse
+    {
+    $companyValues = CompanyValue::orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
+    return response()->json([
+        'data' => $companyValues]);
+    }
+    public function companySocialMedia(): JsonResponse
+    {
+    $socialMedia = CompanySocialMedia::orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
+    return response()->json([
+        'data' => $socialMedia]);
+    }
+
+    public function solutions(): JsonResponse
+{
+    $solutions = Solution::orderBy('sort_order')
+        ->orderBy('id')
+        ->get();
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Solutions retrieved successfully',
+        'data' => $solutions,
+    ]);
+}
+
+
     public function projects(): JsonResponse
     {
         if (! Schema::hasTable('projects')) {
             return response()->json(['data' => [], 'categories' => []]);
         }
 
-        $projects = Project::visiblePublic()->get;
-        $categories = Schema::hasTable('Project_categories')
+        $projects = Project::visiblePublic()->get();
+        $categories = Schema::hasTable('project_categories')
             ? ProjectCategory::orderBy('sort_order')->orderBy('id')->get(['id', 'name', 'name_en'])
             : [];
 
@@ -325,7 +388,6 @@ class PublicController extends Controller
             'description' => $lang === 'en' && ! empty($section->description_en) ? $section->description_en : $section->description_id,
         ]);
     }
-
     public function products(Request $request): JsonResponse
     {
         $lang = $request->input('lang', 'id') === 'en' ? 'en' : 'id';

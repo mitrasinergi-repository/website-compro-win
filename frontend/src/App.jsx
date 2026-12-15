@@ -26,6 +26,7 @@ import Services from './pages/public/Services';
 import AdminGallery from './pages/admin/GalleryAdmin';
 import AdminProducts from './pages/admin/ProductAdmin';
 import ConfigMailAdmin from './pages/admin/ConfigMailAdmin';
+import AdminCompanyProfile from "./pages/admin/CompanyProfile";
 
 export default function App() {
     return (
@@ -52,9 +53,19 @@ export default function App() {
                         <Route element={<AdminLayout />}>
                             <Route index element={<Dashboard />} />
                             <Route path="dashboard" element={<Dashboard />} />
+                            <Route
+                                path="company-profile"
+                                element={<AdminCompanyProfile />}
+                            />
                             <Route path="jobs" element={<AdminJobs />} />
-                            <Route path="services" element={<AdminServices />} />
-                            <Route path="projects" element={<AdminProjects />} />
+                            <Route
+                                path="services"
+                                element={<AdminServices />}
+                            />
+                            <Route
+                                path="projects"
+                                element={<AdminProjects />}
+                            />
                             {/* <Route path="project-categories" element={<AdminProjectCategories />} /> */}
                             <Route path="clients" element={<AdminClients />} />
                             <Route path="gallery" element={<AdminGallery />} />
@@ -66,13 +77,28 @@ export default function App() {
                             <Route path="settings" element={<AdminSettings />} />
 
                             {/* Modul User Management */}
-                            <Route element={<RequirePermission permission="users" />}>
+                            <Route
+                                element={
+                                    <RequirePermission permission="users" />
+                                }
+                            >
                                 <Route path="users" element={<AdminUsers />} />
                             </Route>
-                            <Route element={<RequirePermission permission="usergroup" />}>
-                                <Route path="usergroup" element={<AdminUserGroups />} />
+                            <Route
+                                element={
+                                    <RequirePermission permission="usergroup" />
+                                }
+                            >
+                                <Route
+                                    path="usergroup"
+                                    element={<AdminUserGroups />}
+                                />
                             </Route>
-                            <Route element={<RequirePermission permission="menus" />}>
+                            <Route
+                                element={
+                                    <RequirePermission permission="menus" />
+                                }
+                            >
                                 <Route path="menus" element={<AdminMenus />} />
                             </Route>
                         </Route>

@@ -18,6 +18,9 @@ class CheckPermission
 
         $path = preg_replace('#^/?api/#', '', $request->path());
 
+        // Normalisasi parameter ID
+        $path = preg_replace('#/\d+(?=/|$)#', '/{id}', $path);
+
         // Resolusi permission untuk contact banner
         if (str_starts_with($path, 'contact_banner') && $request->has('page')) {
             $page = trim((string) $request->input('page'));

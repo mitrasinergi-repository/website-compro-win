@@ -10,6 +10,7 @@ use App\Models\PageSection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Database\QueryException;
 
 class GalleryController extends Controller
 {
@@ -107,21 +108,43 @@ class GalleryController extends Controller
     }
 
     // POST /api/gallery/gallery_upload/delete
+   
     public function delete(Request $request): JsonResponse
     {
-        $id = $request->validate(['id' => 'required|integer|exists:gallery,id'])['id'];
+        $id = $request->validate([
+            'id' => 'required|integer|exists:gallery,id',
+        ])['id'];
+
         $gallery = Gallery::findOrFail($id);
 
-        if (! empty($gallery->image) && Storage::disk('public')->exists($gallery->image)) {
-            Storage::disk('public')->delete($gallery->image);
+        $imagePath = $gallery->image;
+
+        try {
+            $gallery->delete();
+        } catch (QueryException $e) {
+
+            // MySQL error 1451: record masih digunakan oleh tabel lain
+            if (($e->errorInfo[1] ?? null) === 1451) {
+                return response()->json([
+                    'message' => 'Gambar tidak dapat dihapus karena masih digunakan oleh modul lain.',
+                ], 409);
+            }
+
+            throw $e;
         }
 
-        $gallery->delete();
+        if (
+            !empty($imagePath) &&
+            Storage::disk('public')->exists($imagePath)
+        ) {
+            Storage::disk('public')->delete($imagePath);
+        }
 
         return response()->json([
             'message' => 'Gambar galeri berhasil dihapus.',
         ]);
     }
+
 
     // GET /api/gallery/gallery_upload/section
     public function getSection(): JsonResponse

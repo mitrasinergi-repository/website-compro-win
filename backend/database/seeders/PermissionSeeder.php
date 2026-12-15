@@ -14,9 +14,11 @@ class PermissionSeeder extends Seeder
             'users'     => ['users', 'users/get_by_id', 'users/add', 'users/edit', 'users/delete'],
             'usergroup' => ['usergroup', 'usergroup/get_by_id', 'usergroup/add', 'usergroup/edit', 'usergroup/delete'],
             'menu'      => ['menus', 'menus/get_by_id', 'menus/add', 'menus/edit', 'menus/delete'],
+            'compro'    => ['compro', 'admin/company-profile', 'admin/company-values', 'admin/company-values/{id}', 'admin/company-social-media', 'admin/company-social-media/{id}'],
             'jobs'      => ['jobs', 'jobs/add', 'jobs/edit', 'jobs/delete'],
             'client'    => ['client', 'client/add', 'client/edit', 'client/delete'],
-            'service'   => ['service', 'service/add', 'service/edit', 'service/delete'],
+            'service'   => ['service', 'service/add', 'service/edit', 'service/delete', 'admin/services', 'admin/services/{id}'],
+            'solutions'  => ['solution', 'solution/add', 'solution/edit', 'solution/delete', 'admin/solutions', 'admin/solutions/{id}'],
             'message'   => ['message', 'message/get_by_id', 'message/mark_read', 'message/delete'],
             'project' => ['project', 'project/get_by_id', 'project/add', 'project/edit', 'project/delete', 'project_category', 'project_category/get_by_id', 'project_category/add', 'project_category/edit', 'project_category/delete', 'project_image', 'project_image/add', 'project_image/set_primary', 'project_image/update', 'project_image/delete'],
             'gallery' => ['gallery/gallery_upload','gallery/gallery_upload/get_gallery','gallery/gallery_upload/data','gallery/gallery_upload/categories','gallery/gallery_upload/placements','gallery/gallery_upload/section','gallery/gallery_upload/update_section','gallery/gallery_upload/add','gallery/gallery_upload/edit','gallery/gallery_upload/delete'],
@@ -46,7 +48,7 @@ class PermissionSeeder extends Seeder
         }
 
         // Admin Panel (group_id = 2): izin konten tanpa manajemen user/menu/group
-        $contentModules = ['dashboard', 'client', 'service', 'jobs'];
+        $contentModules = ['dashboard', 'client', 'service', 'jobs', 'compro', 'solutions'];
         $contentIds = DB::table('permissions')->whereIn('module', $contentModules)->pluck('id');
         foreach ($contentIds as $id) {
             DB::table('group_permissions')->insertOrIgnore([

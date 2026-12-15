@@ -6,6 +6,11 @@ use App\Http\Controllers\Admin\JobController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserGroupController;
+use App\Http\Controllers\Admin\CompanyProfileController;
+use App\Http\Controllers\Admin\CompanyValueController;
+use App\Http\Controllers\Admin\CompanySocialMediaController;
+use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\SolutionController;
 use App\Http\Controllers\Api\PublicController;
 use App\Http\Middleware\AdminAuth;
 use App\Http\Middleware\CheckPermission;
@@ -32,6 +37,10 @@ Route::prefix('public')->group(function () {
     Route::get('/settings', [PublicController::class, 'settings']);
     Route::post('/contact', [PublicController::class, 'contact']);
     Route::post('/track-visit', [PublicController::class, 'trackVisit']);
+    Route::get('/company-profile', [PublicController::class, 'companyProfile']);
+    Route::get('/company-values', [PublicController::class, 'companyValues']);
+    Route::get('/company-social-media', [PublicController::class, 'companySocialMedia']);
+    Route::get('/solutions', [PublicController::class, 'solutions']);
     Route::get('/projects/{slug}', [PublicController::class, 'projectDetail']);
     Route::get('gallery', [Publiccontroller::class, 'gallery']);
     Route::get('gallery-categories', [PublicController::class, 'galleryCategories']);
@@ -69,6 +78,34 @@ Route::prefix('admin')->group(function () {
             Route::post('/menus/add', [MenuController::class, 'add']);
             Route::post('/menus/edit', [MenuController::class, 'edit']);
             Route::post('/menus/delete', [MenuController::class, 'delete']);
+
+            // Company Profile
+            Route::get('/company-profile', [CompanyProfileController::class, 'show']);
+            Route::put('/company-profile', [CompanyProfileController::class, 'update']);
+
+            // Company Values
+            Route::get('/company-values', [CompanyValueController::class, 'index']);
+            Route::post('/company-values', [CompanyValueController::class, 'store']);
+            Route::put('/company-values/{id}', [CompanyValueController::class, 'update']);
+            Route::delete('/company-values/{id}', [CompanyValueController::class, 'destroy']);
+
+            // Company Social Media
+            Route::get('/company-social-media', [CompanySocialMediaController::class, 'index']);
+            Route::post('/company-social-media', [CompanySocialMediaController::class, 'store']);
+            Route::put('/company-social-media/{id}', [CompanySocialMediaController::class, 'update']);
+            Route::delete('/company-social-media/{id}', [CompanySocialMediaController::class, 'destroy']);
+
+            // Service
+            Route::get('/services', [ServiceController::class, 'index']);
+            Route::post('/services', [ServiceController::class, 'store']);
+            Route::put('/services/{id}', [ServiceController::class, 'update']);
+            Route::delete('/services/{id}', [ServiceController::class, 'destroy']);
+
+            // Solution
+            Route::get('/solutions', [SolutionController::class, 'index']);
+            Route::post('/solutions', [SolutionController::class, 'store']);
+            Route::put('/solutions/{id}', [SolutionController::class, 'update']);
+            Route::delete('/solutions/{id}', [SolutionController::class, 'destroy']);
 
             // Jobs
             Route::apiResource('/jobs', JobController::class);
