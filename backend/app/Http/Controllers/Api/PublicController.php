@@ -11,6 +11,8 @@ use App\Models\JobVacancy;
 use App\Models\Gallery;
 use App\Models\GalleryCategory;
 use App\Models\galleryPlacements;
+use App\Models\MailConfig;
+use Illuminate\Support\Facades\Mail;
 
 class PublicController extends Controller
 {
@@ -96,6 +98,27 @@ class PublicController extends Controller
             'is_read' => false,
             'ip_address' => $request->ip(),
         ]);
+
+        $mailConfig = MailConfig::applyToMailer();
+
+        if ($mailConfig && ! empty($mailConfig->to_email)) {
+            try {
+                Mail::raw(
+                    "Pesan baru dari website:\n\n" .
+                    "Nama: {$contactMessage->name}\n" .
+                    "Email: {$contactMessage->email}\n" .
+                    "Subjek: {$contactMessage->subject}\n" .
+                    "Pesan: {$contactMessage->message}",
+                    function ($mail) use ($mailConfig, $contactMessage) {
+                        $mail->to($mailConfig->to_email)
+                            ->replyTo($contactMessage->email, $contactMessage->name)
+                            ->subject('[Website Contact] ' . ($contactMessage-> subject ?: 'Pesan Baru'));
+                    }
+                );
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
 
         return response()->json([
             'success' => true,
