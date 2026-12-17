@@ -40,6 +40,7 @@ const ROUTE_ALIASES = {
     'gallery/gallery_upload' : '/admin/gallery',
     product: '/admin/products',
     'product/product_list' : '/admin/products',
+    hero: '/admin/hero',
 };
 
 function resolveAdminPath(route) {

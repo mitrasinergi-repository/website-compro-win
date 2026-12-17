@@ -27,6 +27,7 @@ class PermissionSeeder extends Seeder
             'product' => ['product/product_list','product/product_list/get_product','product/product_list/data','product/product_list/categories','product/product_list/section','product/product_list/update_section','product/product_list/add','product/product_list/edit','product/product_list/delete'],
             'product_category' => ['product_category','product_category/data','product_category/add','product_category/edit','product_category/delete'],
             'config_mail' => ['config_mail', 'config_mail/data', 'config_mail/save', 'config_mail/update'],
+            'hero' => ['hero', 'hero/data', 'hero/add', 'hero/edit', 'hero/delete',],
         ];
 
         foreach ($map as $module => $routes) {

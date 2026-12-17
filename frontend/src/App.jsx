@@ -32,6 +32,7 @@ import AdminCompanyProfile from "./pages/admin/CompanyProfile";
 import AdminProducts from './pages/admin/ProductAdmin';
 import ConfigMailAdmin from './pages/admin/ConfigMailAdmin';
 import ClientAdmin from './pages/admin/ClientAdmin';
+import HeroAdmin from "./pages/admin/HeroAdmin";
 
 import { LanguageProvider } from "./i18n/LanguageContext";
 
@@ -91,6 +92,7 @@ export default function App() {
                             <Route path="config-email" element={<ConfigMailAdmin />} />
                             <Route path="settings" element={<AdminSettings />} />
                             <Route path="clients" element={<AdminClients /> } />
+                            <Route path="hero" element={<HeroAdmin />} />
 
                             {/* Modul User Management */}
                             <Route

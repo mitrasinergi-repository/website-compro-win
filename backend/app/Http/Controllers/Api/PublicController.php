@@ -25,6 +25,7 @@ use App\Models\Project;
 use App\Models\ProjectCategory;
 use App\Models\PageSection;
 use App\Models\Client;
+use App\Models\heroSlides;
 
 
 class PublicController extends Controller
@@ -250,17 +251,17 @@ class PublicController extends Controller
     }
 
     public function solutions(): JsonResponse
-{
-    $solutions = Solution::orderBy('sort_order')
-        ->orderBy('id')
-        ->get();
+    {
+        $solutions = Solution::orderBy('sort_order')
+            ->orderBy('id')
+            ->get();
 
-    return response()->json([
-        'success' => true,
-        'message' => 'Solutions retrieved successfully',
-        'data' => $solutions,
-    ]);
-}
+        return response()->json([
+            'success' => true,
+            'message' => 'Solutions retrieved successfully',
+            'data' => $solutions,
+        ]);
+    }
 
 
     public function projects(): JsonResponse
@@ -511,5 +512,40 @@ class PublicController extends Controller
                 'is_featured' => (bool) $p->is_featured,
             ],
         ]);
+    }
+
+    public function heroSlides(Request $request): JsonResponse
+    {
+        if (! Schema::hasTable('hero_slides')) {
+            return response()->json([]);
+        }
+
+        $lang = $request->input('lang', 'id') === 'en' ? 'en' : 'id';
+
+        $slides = HeroSlide::where('is_active', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->map(function (HeroSlide $s) use ($lang) {
+                $defaultPrimaryLabel = $lang === 'en' ? 'Explore Products' : 'Jelajahi Produk';
+
+                return [
+                    'id' => $s->id,
+                    'title' => ($lang === 'en' && ! empty($s->title_en)) ? $s->title_en : $s->title_id,
+                    'description' => ($lang === 'en' && ! empty($s->description_en)) ? $s->description_en : $s->description_id,
+                    'primary_btn_label' => ($lang === 'en' && ! empty($s->primary_btn_label_en))
+                        ? $s->primary_btn_label_en
+                        : ($s->primary_btn_label_id ?: $defaultPrimaryLabel),
+                    'primary_btn_url' => $s->primary_btn_url ?: '/products',
+                    'secondary_btn_label' => $lang === 'en'
+                        ? HeroSlide::FIXED_SECONDARY_LABEL_EN
+                        : HeroSlide::FIXED_SECONDARY_LABEL_ID,
+                    'secondary_btn_url' => HeroSlide::FIXED_SECONDARY_URL,
+                    'image_url' => $s->image_url,
+                    'sort_order' => $s->sort_order,
+                ];
+            });
+
+        return response()->json($slides);
     }
 }
