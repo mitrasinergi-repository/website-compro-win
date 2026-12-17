@@ -25,6 +25,7 @@ use App\Http\Controllers\Admin\GalleryPlacementController;
 use App\Http\Controllers\Admin\ProductCategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\MailConfigController;
+use App\Http\Controllers\Admin\ClientController;
 
 Route::prefix('public')->group(function () {
     Route::get('/health', [PublicController::class, 'health']);
@@ -46,6 +47,7 @@ Route::prefix('public')->group(function () {
     Route::get('gallery-categories', [PublicController::class, 'galleryCategories']);
     Route::get('gallery-placements', [PublicController::class, 'galleryPlacements']);
     Route::get('gallery-section', [PublicController::class, 'gallerySection']);
+    Route::get('clients', [PublicControllrt::class, 'clients']);
 });
 
 Route::prefix('admin')->group(function () {
@@ -187,6 +189,16 @@ Route::prefix('admin')->group(function () {
                 Route::get('data', 'index');
                 Route::post('save', 'save');
                 Route::post('update', 'save');
+            });
+
+            Route::controller(ClientController::class)->prefix('client')->group(function () {
+                Route::get('/', 'data');
+                Route::get('data', 'data');
+                Route::get('section', 'getSection');
+                Route::post('update_section', 'updateSection');
+                Route::post('add', 'add');
+                Route::post('edit', 'edit');
+                Route::post('delete', 'delete');
             });
         });
     });

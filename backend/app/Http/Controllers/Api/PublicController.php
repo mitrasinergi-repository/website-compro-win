@@ -24,6 +24,7 @@ use App\Models\ProductCategory;
 use App\Models\Project;
 use App\Models\ProjectCategory;
 use App\Models\PageSection;
+use App\Models\Client;
 
 
 class PublicController extends Controller
@@ -58,7 +59,23 @@ class PublicController extends Controller
 
     public function clients(): JsonResponse
     {
-        return response()->json(['data' => []]);
+        // return response()->json(['data' => []]);
+        $section = PageSection::forKey('clients', [
+            'title_id' => 'Kepercayaan dari para pemimpin industri',
+            'title_en' => 'Trusted by industry leaders',
+            'description_id' => 'Sebuah kehormatan bagi kami dapat bertumbuh dan mendampingi berbagai perusahaan terdepan di indonesia.',
+            'description_en' => 'it is an honor for us to grow alongside and support leadingn enterprises across indonesia.',
+        ]);
+
+        $clients = Client::where('show_on_compro', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get(['id', 'name', 'logo', 'website_url', 'sort_order']);
+
+        return response()->json([
+            'section' => $section,
+            'clients' => $clients,
+        ]);
     }
 
     public function team(): JsonResponse

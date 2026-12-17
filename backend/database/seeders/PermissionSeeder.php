@@ -16,7 +16,7 @@ class PermissionSeeder extends Seeder
             'menu'      => ['menus', 'menus/get_by_id', 'menus/add', 'menus/edit', 'menus/delete'],
             'compro'    => ['compro', 'admin/company-profile', 'admin/company-values', 'admin/company-values/{id}', 'admin/company-social-media', 'admin/company-social-media/{id}'],
             'jobs'      => ['jobs', 'jobs/add', 'jobs/edit', 'jobs/delete'],
-            'client'    => ['client', 'client/add', 'client/edit', 'client/delete'],
+            'client'    => ['client', 'client/data', 'client/section', 'client/update_section', 'client/add', 'client/edit', 'client/delete'],
             'service'   => ['service', 'service/add', 'service/edit', 'service/delete', 'admin/services', 'admin/services/{id}'],
             'solutions'  => ['solution', 'solution/add', 'solution/edit', 'solution/delete', 'admin/solutions', 'admin/solutions/{id}'],
             'message'   => ['message', 'message/get_by_id', 'message/mark_read', 'message/delete'],

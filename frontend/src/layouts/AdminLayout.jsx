@@ -27,7 +27,7 @@ const ROUTE_ALIASES = {
     usergroup: "/admin/usergroup",
     menus: "/admin/menus",
     jobs: "/admin/jobs",
-    client: "/admin/clients",
+    client: '/admin/clients',
     service: "/admin/services",
     solution: "/admin/solutions",
     solutions: "/admin/solutions",
