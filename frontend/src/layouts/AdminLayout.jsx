@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
     Briefcase,
+    Lightbulb,
     Building2,
     ChevronDown,
     ChevronUp,
@@ -13,51 +14,61 @@ import {
     MonitorPlay,
     Settings,
     Shield,
+    Tag,
     UserCheck,
     Users,
-} from 'lucide-react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useAuth } from '../auth/AuthContext';
+} from "lucide-react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { useAuth } from "../auth/AuthContext";
 
 const ROUTE_ALIASES = {
-    dashboard: '/admin',
-    users: '/admin/users',
-    usergroup: '/admin/usergroup',
-    menus: '/admin/menus',
-    jobs: '/admin/jobs',
-    client: '/admin/clients',
-    service: '/admin/services',
-    project: '/admin/projects',
+    dashboard: "/admin",
+    users: "/admin/users",
+    usergroup: "/admin/usergroup",
+    menus: "/admin/menus",
+    jobs: "/admin/jobs",
+    client: "/admin/clients",
+    service: "/admin/services",
+    solution: "/admin/solutions",
+    solutions: "/admin/solutions",
+    project: "/admin/projects",
+    // project_category: '/admin/project-categories',
     message: '/admin/messages',
-    compro: '/admin/settings',
-    config_mail: '/admin/settings',
+    compro: '/admin/company-profile',
+    config_mail: '/admin/config-email',
+    gallery: '/admin/gallery',
+    'gallery/gallery_upload' : '/admin/gallery',
+    product: '/admin/products',
+    'product/product_list' : '/admin/products',
 };
 
 function resolveAdminPath(route) {
-    if (!route) return '/admin';
-    const clean = String(route).replace(/^\/+|\/+$/g, '');
+    if (!route) return "/admin";
+    const clean = String(route).replace(/^\/+|\/+$/g, "");
     if (ROUTE_ALIASES[clean]) return ROUTE_ALIASES[clean];
-    return clean.startsWith('admin/') ? `/${clean}` : `/admin/${clean}`;
+    return clean.startsWith("admin/") ? `/${clean}` : `/admin/${clean}`;
 }
 
 function renderMenuIcon(iconName) {
-    const key = String(iconName || '').toLowerCase();
-    if (key.includes('home')) return <Home className="h-4 w-4 shrink-0" />;
-    if (key.includes('user-lock') || key.includes('lock'))
+    const key = String(iconName || "").toLowerCase();
+    if (key.includes("home")) return <Home className="h-4 w-4 shrink-0" />;
+    if (key.includes("lightbulb") || key.includes("box"))
+        return <Lightbulb className="h-4 w-4 shrink-0" />;
+    if (key.includes("user-lock") || key.includes("lock"))
         return <Lock className="h-4 w-4 shrink-0" />;
-    if (key.includes('shield')) return <Shield className="h-4 w-4 shrink-0" />;
-    if (key.includes('users')) return <Users className="h-4 w-4 shrink-0" />;
-    if (key.includes('building'))
+    if (key.includes("shield")) return <Shield className="h-4 w-4 shrink-0" />;
+    if (key.includes("users")) return <Users className="h-4 w-4 shrink-0" />;
+    if (key.includes("building"))
         return <Building2 className="h-4 w-4 shrink-0" />;
-    if (key.includes('friend'))
+    if (key.includes("friend"))
         return <UserCheck className="h-4 w-4 shrink-0" />;
-    if (key.includes('handshake'))
+    if (key.includes("handshake"))
         return <Briefcase className="h-4 w-4 shrink-0" />;
-    if (key.includes('briefcase'))
+    if (key.includes("briefcase"))
         return <Folder className="h-4 w-4 shrink-0" />;
-    if (key.includes('folder')) return <Image className="h-4 w-4 shrink-0" />;
-    if (key.includes('envelope')) return <Mail className="h-4 w-4 shrink-0" />;
-    if (key.includes('image'))
+    if (key.includes("folder")) return <Image className="h-4 w-4 shrink-0" />;
+    if (key.includes("envelope")) return <Mail className="h-4 w-4 shrink-0" />;
+    if (key.includes("image"))
         return <MonitorPlay className="h-4 w-4 shrink-0" />;
     return <Settings className="h-4 w-4 shrink-0" />;
 }
@@ -77,14 +88,14 @@ export default function AdminLayout() {
     const linkClass = ({ isActive }) =>
         `flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
             isActive
-                ? 'bg-blue-800 text-white shadow-xs'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                ? "bg-blue-800 text-white shadow-xs"
+                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
         }`;
 
     return (
         <div className="flex min-h-screen bg-slate-50">
             {/* Sidebar */}
-            <aside className="flex w-60 shrink-0 flex-col justify-between border-r border-slate-200 bg-white p-4">
+            <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col justify-between overflow-y-auto border-r border-slate-200 bg-white p-4">
                 <div>
                     <div className="mb-1 px-2 text-lg font-semibold text-slate-800">
                         Panel Admin
@@ -117,8 +128,8 @@ export default function AdminLayout() {
                                             }
                                             className={`flex w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
                                                 hasActiveChild
-                                                    ? 'text-blue-800'
-                                                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                                                    ? "text-blue-800"
+                                                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                                             }`}
                                         >
                                             <span className="flex items-center gap-3">
@@ -145,8 +156,8 @@ export default function AdminLayout() {
                                                         }) =>
                                                             `block rounded-md px-3 py-2 text-sm transition ${
                                                                 isActive
-                                                                    ? 'font-semibold text-blue-800'
-                                                                    : 'text-slate-500 hover:text-slate-900'
+                                                                    ? "font-semibold text-blue-800"
+                                                                    : "text-slate-500 hover:text-slate-900"
                                                             }`
                                                         }
                                                     >
@@ -164,7 +175,7 @@ export default function AdminLayout() {
                                 <NavLink
                                     key={menu.id}
                                     to={targetPath}
-                                    end={targetPath === '/admin'}
+                                    end={targetPath === "/admin"}
                                     className={linkClass}
                                 >
                                     {renderMenuIcon(menu.icon)}
@@ -183,7 +194,7 @@ export default function AdminLayout() {
                         className="flex w-full items-center justify-center gap-2 rounded-lg bg-neutral-500 px-4 py-2.5 text-xs font-medium text-white transition hover:bg-neutral-600"
                     >
                         <LogOut className="h-3.5 w-3.5" />
-                        <span>Logout ({user?.name || 'admin'})</span>
+                        <span>Logout ({user?.name || "admin"})</span>
                     </button>
                 </div>
             </aside>

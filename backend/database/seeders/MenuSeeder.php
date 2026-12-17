@@ -37,7 +37,10 @@ class MenuSeeder extends Seeder
             $m(12, 'User Group',      'usergroup',              'fas fa-shield-alt',   false, 2,    2),
             $m(13, 'Menu Management', 'menus',                  'fas fa-bars',         false, 2,    3),
             $m(14, 'Proyek',          'project',                'fas fa-briefcase',    false, null, 8),
+            // $m(16, 'Kategori Proyek', 'project_category',       'fas fa-tags',         false, null, 9),
             $m(15, 'Hero Section',    'hero',                   'fas fa-images',       false, null, 12),
+            $m(16, 'Produk',          'product/product_list',   'fas fa-box-open',     false, null, 7),
+            $m(16, 'Solutions',        'solutions',              'fas fa-lightbulb',    false, null, 13),
         ]);
     }
 }
