@@ -22,20 +22,25 @@ class ClientController extends Controller
         return response()->json($items);
     }
 
-    //GET /api/admin/client/section
+    // GET /api/admin/client/section
     public function getSection(): JsonResponse
     {
-        $section = PageSection::forKey('clients', [
-            'title_id' => 'Kepercayaan dari para pemimpin industri',
-            'title_en' => 'Trusted by industry leaders',
-            'description_id' => 'Sebuah kehormatan bagi kami dapat bertumbuh dan mendampingi berbagai perusahaan terdepan di indonesia.',
-            'description_en' => 'it is an honor for us to grow alongside and support leadingn enterprises across indonesia.',
-        ]);
+        $section = PageSection::where('section_key', 'clients')->first();
+
+        if (! $section) {
+            $section = new PageSection();
+            $section->section_key = 'clients';
+            $section->title_id = 'Kepercayaan dari Para Pemimpin Industri';
+            $section->title_en = 'Trusted by Industry Leaders';
+            $section->description_id = 'Sebuah kehormatan bagi kami dapat bertumbuh dan mendampingi berbagai perusahaan terdepan di Indonesia.';
+            $section->description_en = 'It is an honor for us to grow alongside and support leading enterprises across Indonesia.';
+            $section->save();
+        }
 
         return response()->json($section);
     }
 
-    //POST /api/admin/client/update_section
+    // POST /api/admin/client/update_section
     public function updateSection(Request $request): JsonResponse
     {
         $data = $request->validate([
@@ -45,11 +50,16 @@ class ClientController extends Controller
             'description_en' => ['nullable', 'string', 'max:2000'],
         ]);
 
-        $section = PageSection::forKey('clients');
-        $section->update($data);
+        $section = PageSection::where('section_key', 'clients')->first() ?? new PageSection();
+        $section->section_key = 'clients';
+        $section->title_id = $data['title_id'];
+        $section->title_en = $data['title_en'] ?? null;
+        $section->description_id = $data['description_id'] ?? null;
+        $section->description_en = $data['description_en'] ?? null;
+        $section->save();
 
         return response()->json([
-            'message' => 'Title & subtitle section client berhasil di simpan.',
+            'message' => 'Title & subtitle section client berhasil disimpan.',
             'data' => $section->fresh(),
         ]);
     }
