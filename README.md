@@ -10,7 +10,7 @@ Repositori monorepo terpisah (*decoupled*) untuk **Wavetek Company Profile**, te
 ## Prasyarat
 
 - **PHP** >= 8.3 & **Composer**
-- **MySQL / MariaDB** (database `wavetek`)
+- **MySQL** (database `wavetek`)
 - **Node.js** >= 20 & **npm**
 
 ---

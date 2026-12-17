@@ -1,4 +1,16 @@
 @import 'tailwindcss';
+@import './comproTokens.css';
+
+/* Warna brand compro (dipakai sebagai text-primary, bg-primary-light, dll) */
+@theme {
+    --color-primary: #3f7d5f;
+    --color-primary-hover: #31644b;
+    --color-primary-selected: #254b38;
+    --color-primary-disabled: #c3d5cb;
+    --color-primary-light: #eef3f0;
+    --color-primary-icon: #e2ece6;
+    --color-body: #2a322e;
+}
 
 @layer base {
     body {

@@ -1,0 +1,31 @@
+:root {
+    /* Typography */
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+    --text-hero: 48px;
+    --text-section: 32px;
+    --text-card: 20px;
+    --text-body: 16px;
+    --tracking-title: 0.02em;
+    --tracking-body: 0.016em;
+
+    /* Brand & Surface Colors */
+    --color-primary: #3F7D5F;
+    --color-primary-hover: #31644B;
+    --color-primary-selected: #254B38;
+    --color-primary-disabled: #C3D5CB;
+
+    --color-bg-main: #F8F9FA;
+    --color-bg-secondary: #EEF3F0;
+    --color-bg-icon: #E2ECE6;
+
+    /* Text Colors */
+    --color-text-body: #2A322E;
+    --color-text-muted: #6C757D;
+    --color-text-light: #FFFFFF;
+
+    /* Footer Colors */
+    --color-footer-bg: #1C2A23;
+    --color-footer-link: #B8C9C0;
+    --color-footer-link-hover: #4EA37E;
+    --color-footer-divider: #2D4036;
+}

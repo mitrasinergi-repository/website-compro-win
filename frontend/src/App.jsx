@@ -24,15 +24,20 @@ import Contact from "./pages/public/Contact";
 import Home from "./pages/public/Home";
 import News from "./pages/public/News";
 import Portfolio from "./pages/public/Portfolio";
+import Products from "./pages/public/Products";
 import Services from "./pages/public/Services";
+import SolutionDetail from "./pages/public/SolutionDetail";
 import AdminGallery from "./pages/admin/GalleryAdmin";
 import AdminCompanyProfile from "./pages/admin/CompanyProfile";
 import AdminProducts from './pages/admin/ProductAdmin';
 import ConfigMailAdmin from './pages/admin/ConfigMailAdmin';
 import ClientAdmin from './pages/admin/ClientAdmin';
 
+import { LanguageProvider } from "./i18n/LanguageContext";
+
 export default function App() {
     return (
+        <LanguageProvider>
         <AuthProvider>
             <BrowserRouter>
             <Toaster position="top-right" richColors />
@@ -40,6 +45,8 @@ export default function App() {
                     {/* Halaman Publik */}
                     <Route element={<PublicLayout />}>
                         <Route path="/" element={<Home />} />
+                        <Route path="/products" element={<Products />} />
+                        <Route path="/solutions/:id" element={<SolutionDetail />} />
                         <Route path="/about" element={<About />} />
                         <Route path="/services" element={<Services />} />
                         <Route path="/portfolio" element={<Portfolio />} />
@@ -118,5 +125,6 @@ export default function App() {
                 </Routes>
             </BrowserRouter>
         </AuthProvider>
+        </LanguageProvider>
     );
 }
