@@ -14,6 +14,7 @@ import { useLanguage } from "../../i18n/LanguageContext";
 export default function Home() {
     const { pick } = useLanguage();
     const {
+        heroSlides,
         profile,
         products,
         solutions,
@@ -27,9 +28,9 @@ export default function Home() {
     return (
         <div>
             <Home_HeroSection
+                slides={heroSlides}
                 tagline={pick(profile, "tagline")}
                 subtitle={pick(profile, "tagline_subtitle")}
-                bgImage="https://placehold.co/1600x700/1C2A23/3F7D5F?text=Wavetek+Hero"
             />
             <Home_AboutSection
                 companyName={profile.company_name}

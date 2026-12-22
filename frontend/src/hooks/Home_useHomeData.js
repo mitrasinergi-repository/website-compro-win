@@ -4,6 +4,63 @@ import Shared_useCompanyProfile from "./Shared_useCompanyProfile";
 import Shared_useProducts from "./Shared_useProducts";
 import Shared_useSolutions from "./Shared_useSolutions";
 
+const DUMMY_HERO_SLIDES = [
+    {
+        id: "dummy-1",
+        image_url:
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=80",
+        title_id:
+            "Teknologi Terintegrasi untuk Operasional yang Lebih Cerdas",
+        title_en: "Integrated Technology for Smarter Operations",
+        subtitle_id:
+            "Menghadirkan integrasi infrastruktur digital dan teknologi cerdas untuk mendukung operasional yang lebih terhubung, efisien, dan andal.",
+        subtitle_en:
+            "Delivering digital infrastructure integration and smart technology to support more connected, efficient, and reliable operations.",
+        primary_button_text_id: "Jelajahi Produk",
+        primary_button_text_en: "Explore Products",
+        primary_button_url: "/products",
+        secondary_button_text_id: "Hubungi Tim Kami",
+        secondary_button_text_en: "Contact Our Team",
+        secondary_button_url: "/contact",
+    },
+    {
+        id: "dummy-2",
+        image_url:
+            "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1920&q=80",
+        title_id:
+            "Solusi Jaringan & Infrastruktur Andal Berstandar Industri",
+        title_en: "Industry-Grade Reliable Network & Infrastructure Solutions",
+        subtitle_id:
+            "Perancangan, penyediaan perangkat, hingga pemantauan jaringan terpusat yang disesuaikan dengan tantangan unik sektor bisnis Anda.",
+        subtitle_en:
+            "End-to-end engineering, equipment supply, and centralized network monitoring tailored to your industry's unique challenges.",
+        primary_button_text_id: "Eksplorasi Solusi",
+        primary_button_text_en: "Explore Solutions",
+        primary_button_url: "/solutions/1",
+        secondary_button_text_id: "Hubungi Tim Kami",
+        secondary_button_text_en: "Contact Our Team",
+        secondary_button_url: "/contact",
+    },
+    {
+        id: "dummy-3",
+        image_url:
+            "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1920&q=80",
+        title_id:
+            "Otomasi & Pemantauan Real-Time untuk Efisiensi Maksimal",
+        title_en: "Automation & Real-Time Monitoring for Maximum Efficiency",
+        subtitle_id:
+            "Integrasikan sensor lapangan, telekomunikasi, dan platform analitik ke dalam satu ekosistem pemantauan yang responsif 24/7.",
+        subtitle_en:
+            "Unify field sensors, telecommunications, and analytics platforms into a responsive 24/7 monitoring ecosystem.",
+        primary_button_text_id: "Lihat Katalog Produk",
+        primary_button_text_en: "View Product Catalog",
+        primary_button_url: "/products",
+        secondary_button_text_id: "Konsultasi Sekarang",
+        secondary_button_text_en: "Consult Now",
+        secondary_button_url: "/contact",
+    },
+];
+
 const DUMMY_SERVICES = [
     {
         id: 1,
@@ -151,6 +208,7 @@ export default function Home_useHomeData() {
     const { products } = Shared_useProducts();
     const { solutions } = Shared_useSolutions();
 
+    const [heroSlides, setHeroSlides] = useState(DUMMY_HERO_SLIDES);
     const [services, setServices] = useState(DUMMY_SERVICES);
     const [projects, setProjects] = useState(DUMMY_PROJECTS);
     const [clients, setClients] = useState(DUMMY_CLIENTS);
@@ -160,7 +218,8 @@ export default function Home_useHomeData() {
         let active = true;
 
         async function loadExtraHomeData() {
-            const [sRes, projRes, cRes, gRes] = await Promise.allSettled([
+            const [hRes, sRes, projRes, cRes, gRes] = await Promise.allSettled([
+                apiClient.get("/public/hero-slides"),
                 apiClient.get("/public/services"),
                 apiClient.get("/public/projects"),
                 apiClient.get("/public/clients"),
@@ -168,6 +227,7 @@ export default function Home_useHomeData() {
             ]);
             if (!active) return;
 
+            if (hasItems(hRes)) setHeroSlides(hRes.value.data);
             if (hasItems(sRes)) setServices(sRes.value.data);
             if (hasItems(projRes)) setProjects(projRes.value.data);
             if (hasItems(cRes)) setClients(cRes.value.data);
@@ -181,6 +241,7 @@ export default function Home_useHomeData() {
     }, []);
 
     return {
+        heroSlides,
         profile,
         products,
         solutions,

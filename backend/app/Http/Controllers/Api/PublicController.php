@@ -24,6 +24,7 @@ use App\Models\ProductCategory;
 use App\Models\Project;
 use App\Models\ProjectCategory;
 use App\Models\PageSection;
+use App\Models\HeroSlide;
 
 
 class PublicController extends Controller
@@ -207,10 +208,16 @@ class PublicController extends Controller
 
     public function companyProfile(): JsonResponse
     {
-    $companyProfile = CompanyProfile::first();
+        $companyProfile = CompanyProfile::with([
+            'aboutImage1',
+            'aboutImage2',
+            'aboutImage3',
+            'visionMissionImage',
+        ])->first();
 
-    return response()->json([
-        'data' => $companyProfile]);
+        return response()->json([
+            'data' => $companyProfile,
+        ]);
     }
 
     public function companyValues(): JsonResponse
@@ -244,6 +251,24 @@ class PublicController extends Controller
         'data' => $solutions,
     ]);
 }
+
+    public function heroSlides(): JsonResponse
+    {
+        if (! Schema::hasTable('hero_slides')) {
+            return response()->json([
+                'success' => true,
+                'data' => [],
+            ]);
+        }
+
+        $slides = HeroSlide::activePublic()->get();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Hero slides retrieved successfully',
+            'data' => $slides,
+        ]);
+    }
 
 
     public function projects(): JsonResponse

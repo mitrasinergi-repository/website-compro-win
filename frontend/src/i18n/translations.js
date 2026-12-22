@@ -1,8 +1,8 @@
 const translations = {
     id: {
         // Home - Hero
-        "home.hero.viewProducts": "Lihat Produk",
-        "home.hero.contact": "Hubungi Kami",
+        "home.hero.viewProducts": "Jelajahi Produk",
+        "home.hero.contact": "Hubungi Tim Kami",
 
         // Home - About
         "home.about.title": "Mitra Terpercaya untuk Transformasi Digital Anda",
@@ -58,8 +58,8 @@ const translations = {
     },
     en: {
         // Home - Hero
-        "home.hero.viewProducts": "View Products",
-        "home.hero.contact": "Contact Us",
+        "home.hero.viewProducts": "Explore Products",
+        "home.hero.contact": "Contact Our Team",
 
         // Home - About
         "home.about.title": "A Trusted Partner for Your Digital Transformation",

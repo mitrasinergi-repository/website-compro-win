@@ -114,10 +114,10 @@ export default function Shared_Navbar() {
     };
 
     const desktopLinkClass = (active) =>
-        `text-base font-medium transition-all pb-1 border-b-2 ${
+        `rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
             active
-                ? "text-primary border-primary font-bold"
-                : "text-body border-transparent hover:text-primary hover:border-primary"
+                ? "bg-[#254B38] text-white font-semibold shadow-sm"
+                : "text-body hover:text-primary"
         }`;
 
     const LanguageButton = ({ className = "" }) => (
@@ -151,8 +151,8 @@ export default function Shared_Navbar() {
                 </Link>
 
                 {/* Menu Desktop + Action Buttons */}
-                <div className="hidden items-center gap-12 lg:flex">
-                    <div className="flex items-center space-x-10">
+                <div className="hidden items-center gap-8 lg:flex">
+                    <div className="flex items-center space-x-3">
                         {navLinks.map((link) => {
                             const active = isLinkActive(link);
 
@@ -167,10 +167,12 @@ export default function Shared_Navbar() {
                                         {link.hasAllPage ? (
                                             <Link
                                                 to={link.path}
-                                                className={`flex items-center gap-1 ${desktopLinkClass(active)}`}
+                                                className={`flex items-center gap-1.5 ${desktopLinkClass(active)}`}
                                             >
                                                 {getName(link)}
-                                                <ChevronDown className="h-4 w-4" />
+                                                {link.key === "solutions" && (
+                                                    <ChevronDown className="h-4 w-4" />
+                                                )}
                                             </Link>
                                         ) : (
                                             <button
@@ -180,7 +182,7 @@ export default function Shared_Navbar() {
                                                         prev === link.key ? null : link.key,
                                                     )
                                                 }
-                                                className={`flex items-center gap-1 ${desktopLinkClass(active)}`}
+                                                className={`flex cursor-pointer items-center gap-1.5 ${desktopLinkClass(active)}`}
                                             >
                                                 {getName(link)}
                                                 <ChevronDown className="h-4 w-4" />

@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\CompanyValueController;
 use App\Http\Controllers\Admin\CompanySocialMediaController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SolutionController;
+use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Api\PublicController;
 use App\Http\Middleware\AdminAuth;
 use App\Http\Middleware\CheckPermission;
@@ -41,6 +42,7 @@ Route::prefix('public')->group(function () {
     Route::get('/company-values', [PublicController::class, 'companyValues']);
     Route::get('/company-social-media', [PublicController::class, 'companySocialMedia']);
     Route::get('/solutions', [PublicController::class, 'solutions']);
+    Route::get('/hero-slides', [PublicController::class, 'heroSlides']);
     Route::get('/projects/{slug}', [PublicController::class, 'projectDetail']);
     Route::get('gallery', [Publiccontroller::class, 'gallery']);
     Route::get('gallery-categories', [PublicController::class, 'galleryCategories']);
@@ -106,6 +108,12 @@ Route::prefix('admin')->group(function () {
             Route::post('/solutions', [SolutionController::class, 'store']);
             Route::put('/solutions/{id}', [SolutionController::class, 'update']);
             Route::delete('/solutions/{id}', [SolutionController::class, 'destroy']);
+
+            // Hero Slides
+            Route::get('/hero-slides', [HeroSlideController::class, 'index']);
+            Route::post('/hero-slides', [HeroSlideController::class, 'store']);
+            Route::put('/hero-slides/{id}', [HeroSlideController::class, 'update']);
+            Route::delete('/hero-slides/{id}', [HeroSlideController::class, 'destroy']);
 
             // Jobs
             Route::apiResource('/jobs', JobController::class);

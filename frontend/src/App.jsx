@@ -31,6 +31,7 @@ import AdminGallery from "./pages/admin/GalleryAdmin";
 import AdminCompanyProfile from "./pages/admin/CompanyProfile";
 import AdminProducts from './pages/admin/ProductAdmin';
 import ConfigMailAdmin from './pages/admin/ConfigMailAdmin';
+import HeroAdmin from './pages/admin/HeroAdmin';
 
 import { LanguageProvider } from "./i18n/LanguageContext";
 
@@ -75,6 +76,10 @@ export default function App() {
                             <Route
                                 path="solutions"
                                 element={<AdminSolutions />}
+                            />
+                            <Route
+                                path="hero"
+                                element={<HeroAdmin />}
                             />
                             <Route
                                 path="projects"
