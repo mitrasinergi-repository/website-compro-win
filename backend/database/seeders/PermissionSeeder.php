@@ -16,7 +16,7 @@ class PermissionSeeder extends Seeder
             'menu'      => ['menus', 'menus/get_by_id', 'menus/add', 'menus/edit', 'menus/delete'],
             'compro'    => ['compro', 'admin/company-profile', 'admin/company-values', 'admin/company-values/{id}', 'admin/company-social-media', 'admin/company-social-media/{id}'],
             'jobs'      => ['jobs', 'jobs/add', 'jobs/edit', 'jobs/delete'],
-            'client'    => ['client', 'client/add', 'client/edit', 'client/delete'],
+            'client'    => ['client', 'client/data', 'client/section', 'client/update_section', 'client/add', 'client/edit', 'client/delete'],
             'service'   => ['service', 'service/add', 'service/edit', 'service/delete', 'admin/services', 'admin/services/{id}'],
             'solutions'  => ['solution', 'solution/add', 'solution/edit', 'solution/delete', 'admin/solutions', 'admin/solutions/{id}'],
             'hero'       => ['hero', 'admin/hero-slides', 'admin/hero-slides/{id}'],
@@ -28,6 +28,7 @@ class PermissionSeeder extends Seeder
             'product' => ['product/product_list','product/product_list/get_product','product/product_list/data','product/product_list/categories','product/product_list/section','product/product_list/update_section','product/product_list/add','product/product_list/edit','product/product_list/delete'],
             'product_category' => ['product_category','product_category/data','product_category/add','product_category/edit','product_category/delete'],
             'config_mail' => ['config_mail', 'config_mail/data', 'config_mail/save', 'config_mail/update'],
+            'hero' => ['hero', 'hero/data', 'hero/add', 'hero/edit', 'hero/delete',],
         ];
 
         foreach ($map as $module => $routes) {

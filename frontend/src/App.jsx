@@ -4,7 +4,7 @@ import { AuthProvider } from "./auth/AuthContext";
 import { GuestOnly, RequireAuth, RequirePermission } from "./auth/guards";
 import AdminLayout from "./layouts/AdminLayout";
 import PublicLayout from "./layouts/PublicLayout";
-import AdminClients from "./pages/admin/Clients";
+import AdminClients from "./pages/admin/ClientAdmin";
 import Dashboard from "./pages/admin/Dashboard";
 import AdminJobs from "./pages/admin/JobAdmin";
 import Login from "./pages/admin/Login";
@@ -86,7 +86,7 @@ export default function App() {
                                 element={<AdminProjects />}
                             />
                             {/* <Route path="project-categories" element={<AdminProjectCategories />} /> */}
-                            <Route path="clients" element={<AdminClients />} />
+                            {/* <Route path="clients" element={<AdminClients />} /> */}
                             <Route path="gallery" element={<AdminGallery />} />
                             <Route path="products" element={<AdminProducts />} />
                             <Route path="team" element={<AdminTeam />} />
@@ -94,6 +94,7 @@ export default function App() {
                             <Route path="messages" element={<AdminMessages />} />
                             <Route path="config-email" element={<ConfigMailAdmin />} />
                             <Route path="settings" element={<AdminSettings />} />
+                            <Route path="clients" element={<AdminClients /> } />
 
                             {/* Modul User Management */}
                             <Route

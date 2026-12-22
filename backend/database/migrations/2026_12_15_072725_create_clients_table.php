@@ -14,6 +14,10 @@ return new class extends Migration
         Schema::create('clients', function (Blueprint $table) {
             $table->id();
             $table->string('name', 150);
+            $table->string('logo')->nullable();
+            $table->string('website_url')->nullable();
+            $table->boolean('show_on_compro')->default(true);
+            $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
         });
     }
