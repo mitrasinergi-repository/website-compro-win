@@ -27,7 +27,6 @@ use App\Http\Controllers\Admin\ProductCategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\MailConfigController;
 use App\Http\Controllers\Admin\ClientController;
-use App\Http\Controllers\Admin\HeroSlideController;
 
 Route::prefix('public')->group(function () {
     Route::get('/health', [PublicController::class, 'health']);
@@ -50,8 +49,6 @@ Route::prefix('public')->group(function () {
     Route::get('gallery-categories', [PublicController::class, 'galleryCategories']);
     Route::get('gallery-placements', [PublicController::class, 'galleryPlacements']);
     Route::get('gallery-section', [PublicController::class, 'gallerySection']);
-    Route::get('clients', [PublicControllrt::class, 'clients']);
-    Route::get('hero-slides', [PublicController::class, 'heroSlides']);
 });
 
 Route::prefix('admin')->group(function () {
@@ -206,14 +203,6 @@ Route::prefix('admin')->group(function () {
                 Route::get('data', 'data');
                 Route::get('section', 'getSection');
                 Route::post('update_section', 'updateSection');
-                Route::post('add', 'add');
-                Route::post('edit', 'edit');
-                Route::post('delete', 'delete');
-            });
-
-            Route::controller(HeroSlideController::class)->prefix('hero')->group(function () {
-                Route::get('/', 'data');
-                Route::get('data', 'data');
                 Route::post('add', 'add');
                 Route::post('edit', 'edit');
                 Route::post('delete', 'delete');
